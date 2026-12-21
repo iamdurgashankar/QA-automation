@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Install Website QA Extension</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <div class="brand">QA</div>
+    <div><strong>Website QA Extension</strong><span>Installation and usage guide</span></div>
+  </header>
+  <main class="guide">
+    <section class="hero">
+      <p class="eyebrow">Chrome side panel</p>
+      <h1>Install Website QA</h1>
+      <p>Use the extension to validate regional pages directly in the active browser tab while preserving the current site session.</p>
+      <div class="actions">
+        <a class="button" href="website-qa-extension.zip" download>Download extension ZIP</a>
+        <a class="button secondary" href="./">Back to configuration</a>
+      </div>
+    </section>
+    <section class="guide-panel">
+      <h2>1. Download and extract</h2>
+      <ol>
+        <li>Download <code>website-qa-extension.zip</code>.</li>
+        <li>Extract it to a permanent folder, for example <code>Documents\Website-QA-Extension</code>.</li>
+        <li>Do not delete or rename the extracted folder after loading it into Chrome.</li>
+      </ol>
+    </section>
+    <section class="guide-panel">
+      <h2>2. Load the extension</h2>
+      <ol>
+        <li>Open <code>chrome://extensions</code>.</li>
+        <li>Enable <strong>Developer mode</strong>.</li>
+        <li>Select <strong>Load unpacked</strong>.</li>
+        <li>Choose the extracted folder that contains <code>manifest.json</code>.</li>
+        <li>Approve the <strong>Access your data on all websites</strong> permission.</li>
+      </ol>
+    </section>
+    <section class="guide-panel">
+      <h2>3. Open the side panel</h2>
+      <ol>
+        <li>Open a normal HTTP or HTTPS website tab.</li>
+        <li>Open the Chrome extensions menu and select <strong>Website QA Side Panel</strong>.</li>
+        <li>Confirm the configuration URL, which defaults to <code>https://iamdurgashankar.github.io/QA-automation</code>.</li>
+        <li>Choose the Website, then EMEA, APAC, or NA, and select one or more stores.</li>
+      </ol>
+    </section>
+    <section class="guide-panel">
+      <h2>4. Run validation</h2>
+      <ol>
+        <li>Enter one relative path per line, such as <code>/devkit-hq</code>.</li>
+        <li>Optionally enter a CSS selector or HTML snippet and expected text.</li>
+        <li>Select <strong>Generate URLs</strong>, then <strong>Run in this tab</strong>.</li>
+        <li>Keep the active tab visible while validation runs because screenshots capture the visible tab.</li>
+        <li>Select <strong>Export detailed report</strong> after completion.</li>
+      </ol>
+    </section>
+    <section class="guide-panel">
+      <h2>Validation modes</h2>
+      <p><strong>No selector:</strong> checks the full page, title, H1, main content, visible images, and all unique HTTP(S) links.</p>
+      <p><strong>Selector provided:</strong> checks only the matched visible section, including its text, expected text, images, and links.</p>
+    </section>
+    <section class="guide-panel warning">
+      <h2>Important</h2>
+      <p>The extension does not bypass site security. An approved login, allowlisted network, VPN, or QA environment is still required when a destination returns access-denied or 403.</p>
+    </section>
+  </main>
+</body>
+</html>

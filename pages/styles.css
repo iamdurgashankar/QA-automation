@@ -34,4 +34,12 @@ h1 { margin: 0; font-size: 30px; letter-spacing: -.03em; }
 .store strong, .store span { display: block; }
 .store strong { font-size: 11px; }
 .store span { margin-top: 3px; color: #7c8590; font-size: 10px; overflow-wrap: anywhere; }
+.guide { max-width: 820px; }
+.guide-panel { margin-top: 12px; border: 1px solid #dde1e6; border-radius: 5px; background: #fff; padding: 18px; }
+.guide-panel h2 { margin: 0 0 9px; font-size: 14px; }
+.guide-panel p, .guide-panel li { color: #535d69; line-height: 1.7; }
+.guide-panel ol { margin: 0; padding-left: 20px; }
+.guide-panel li + li { margin-top: 4px; }
+.guide-panel code { border-radius: 3px; background: #f1f3f5; padding: 1px 4px; color: #36404c; font-size: 11px; }
+.guide-panel.warning { border-color: #ead99f; background: #fffaf0; }
 @media (max-width: 720px) { .summary { grid-template-columns: repeat(2, 1fr); } .stores { grid-template-columns: 1fr; } .group { border-right: 0; } }

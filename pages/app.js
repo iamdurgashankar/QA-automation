@@ -6,7 +6,7 @@ async function main() {
   document.getElementById("copy-link").addEventListener("click", async () => {
     await navigator.clipboard.writeText(endpoint);
     document.getElementById("copy-link").textContent = "Copied";
-    setTimeout(() => document.getElementById("copy-link").textContent = "Copy extension URL", 1500);
+    setTimeout(() => document.getElementById("copy-link").textContent = "Copy configuration URL", 1500);
   });
 
   const response = await fetch("websites.json");
