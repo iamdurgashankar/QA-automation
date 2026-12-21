@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Website QA</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <div class="brand-mark">QA</div>
+    <div>
+      <h1>Website QA</h1>
+      <p>Active-tab validation</p>
+    </div>
+    <span id="backend-state" class="badge pending">Connecting</span>
+  </header>
+
+  <main>
+    <section class="notice">
+      Validation uses this browser tab and session. The tab navigates through selected URLs while this panel stays open.
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">
+        <div><h2>Configuration</h2><p>Load the same stores used by the web app.</p></div>
+        <button id="reload" type="button" class="button subtle">Reload</button>
+      </div>
+      <label>Web app URL
+        <input id="backend" type="url" value="https://iamdurgashankar.github.io/QA-automation">
+      </label>
+      <label>Website
+        <select id="website"><option>Connect to load websites</option></select>
+      </label>
+      <div id="region-picker" class="region-picker">
+        <div id="region-tabs" class="region-tabs" role="tablist" aria-label="Store regions"></div>
+        <div class="region-list-wrap">
+          <div class="region-list-heading">
+            <strong id="region-title">Stores</strong>
+            <span id="selected-count">0 selected</span>
+          </div>
+          <label id="select-all-wrap" class="select-all"><input id="select-all" type="checkbox"> Select all stores</label>
+          <div id="regions" class="regions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><div><h2>Page checks</h2><p>One relative path per line.</p></div></div>
+      <label>Relative paths
+        <textarea id="paths" rows="4" placeholder="/devkit-hq&#10;/c/passive-components/resistors-fixed-value"></textarea>
+      </label>
+      <label>Section selector or HTML
+        <textarea id="selector" rows="4" placeholder=".jumbotron [data-testid=&quot;content.merchandisingBanner.container__button&quot;]"></textarea>
+      </label>
+      <label>Expected text
+        <textarea id="expected" rows="3" placeholder="Text expected inside the selected section"></textarea>
+      </label>
+      <div class="actions">
+        <button id="preview" type="button" class="button secondary">Generate URLs</button>
+        <button id="stop" type="button" class="button danger" hidden>Stop</button>
+        <button id="run" type="button" class="button primary" disabled>Run in this tab</button>
+      </div>
+    </section>
+
+    <section class="panel" id="preview-panel">
+      <div class="panel-title"><div><h2>Generated URLs</h2><p id="preview-count">No URLs generated.</p></div></div>
+      <div id="url-list" class="url-list empty">Generate URLs to begin.</div>
+    </section>
+
+    <section class="panel results-panel">
+      <div class="panel-title"><div><h2>Results</h2><p id="progress">Ready.</p></div></div>
+      <div class="report-actions"><button id="export" type="button" class="button primary" disabled>Export detailed report</button></div>
+      <div id="results" class="results empty">Validation output will appear here.</div>
+    </section>
+  </main>
+
+  <template id="result-template">
+    <article class="result">
+      <div class="result-header"><strong></strong><span class="status"></span></div>
+      <a class="result-url" target="_blank" rel="noreferrer"></a>
+      <div class="checks"></div>
+      <div class="section-content"></div>
+      <img class="screenshot" alt="Page screenshot">
+    </article>
+  </template>
+
+  <script src="config.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

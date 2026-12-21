@@ -1,0 +1,47 @@
+{
+  "name": "website-qa-tool",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node scripts/run-app.mjs dev",
+    "build": "prisma generate --schema src/prisma/schema.prisma && next build",
+    "start": "node scripts/run-app.mjs start",
+    "db:generate": "prisma generate --schema src/prisma/schema.prisma",
+    "db:migrate": "prisma migrate deploy --schema src/prisma/schema.prisma",
+    "db:start": "node scripts/run-app.mjs dev",
+    "test": "node --import tsx --test src/tests/*.test.ts",
+    "extension:check": "node --check extension/background.js && node --check extension/sidepanel.js && node -e \"JSON.parse(require('fs').readFileSync('extension/manifest.json','utf8'))\"",
+    "pages:build": "node --import tsx scripts/build-pages.mjs"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "@radix-ui/react-slot": "^1.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "csv-parse": "^7.0.3",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "exceljs": "^4.4.0",
+    "ipaddr.js": "^2.5.0",
+    "lucide-react": "^1.87.0",
+    "next": "^15.5.29",
+    "playwright": "^1.65.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3",
+    "tailwind-merge": "^3.7.3",
+    "yauzl": "^3.4.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@types/yauzl": "^3.4.0",
+    "autoprefixer": "^10.7.1",
+    "postcss": "^8.5.34",
+    "prisma": "^6.19.3",
+    "tailwindcss": "^3.4.19",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3"
+  }
+}

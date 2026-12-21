@@ -1,0 +1,86 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Website {
+  id        String    @id @default(cuid())
+  name      String
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  regions   Region[]
+  runs      TestRun[]
+}
+
+model Region {
+  id        String   @id @default(cuid())
+  websiteId String
+  website   Website  @relation(fields: [websiteId], references: [id], onDelete: Cascade)
+  name      String
+  code      String
+  baseUrl   String
+  urlPrefix String   @default("")
+  locale    String
+  suffix    String?
+  active    Boolean  @default(true)
+  pages     TestPage[]
+  @@unique([websiteId, code])
+}
+
+model TestRun {
+  id        String     @id @default(cuid())
+  websiteId String
+  website   Website    @relation(fields: [websiteId], references: [id], onDelete: Restrict)
+  status    String
+  createdAt DateTime   @default(now())
+  endedAt   DateTime?
+  pages     TestPage[]
+}
+
+model TestPage {
+  id             String            @id @default(cuid())
+  runId          String
+  run            TestRun           @relation(fields: [runId], references: [id], onDelete: Cascade)
+  regionId       String?
+  region         Region?           @relation(fields: [regionId], references: [id], onDelete: SetNull)
+  regionName     String
+  slug           String
+  requestedUrl   String
+  finalUrl       String?
+  httpStatus     Int?
+  redirectStatus String?
+  title          String?
+  h1             String?
+  loadTimeMs     Int?
+  sectionContent String?
+  status         String
+  createdAt      DateTime          @default(now())
+  issues         TestIssue[]
+  screenshots    Screenshot[]
+  @@index([runId])
+}
+
+model TestIssue {
+  id       String   @id @default(cuid())
+  pageId   String
+  page     TestPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  type     String
+  severity String
+  message  String
+  url      String?
+}
+
+model Screenshot {
+  id        String   @id @default(cuid())
+  pageId    String
+  kind      String   @default("FULL_PAGE")
+  page      TestPage @relation(fields: [pageId], references: [id], onDelete: Cascade)
+  mimeType  String
+  data      Bytes
+  createdAt DateTime @default(now())
+  @@unique([pageId, kind])
+}
